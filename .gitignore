@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.forma-build/
+android/.local/
+*.keystore
+*.jks
+.env*

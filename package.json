@@ -1,0 +1,19 @@
+{
+  "name": "test3d",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "Форма 3D — учебный редактор с дополненной реальностью",
+  "dependencies": {
+    "dat.gui": "^0.7.9",
+    "three": "^0.167.1",
+    "vite": "^5.3.5"
+  }
+}
