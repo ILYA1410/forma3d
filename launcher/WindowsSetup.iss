@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=Forma3D-School-998
 AppName=Форма 3D
-AppVersion=2.0
+AppVersion=2.0.1
 AppPublisher=Команда проекта «Форма 3D»
 AppPublisherURL=https://forma3d.foxrend.com/
 DefaultDirName={localappdata}\Programs\Forma 3D

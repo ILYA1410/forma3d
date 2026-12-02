@@ -120,15 +120,16 @@ export async function extrudePhoto(file, heightM, depthM) {
   const geometry = new ExtrudeGeometry(shapes, { depth: depthM, bevelEnabled: false })
   const { position, normal, uv } = geometry.attributes
   geometry.clearGroups()
-  let start = 0, materialIndex = normal.getZ(0) > .9 ? 1 : 0
+  let start = 0, materialIndex = Math.abs(normal.getZ(0)) > .9 ? 1 : 0
   for (let i = 0; i < position.count; i += 3) {
-    const next = normal.getZ(i) > .9 ? 1 : 0
+    const next = Math.abs(normal.getZ(i)) > .9 ? 1 : 0
     if (next !== materialIndex) {
       geometry.addGroup(start, i - start, materialIndex)
       start = i
       materialIndex = next
     }
     if (next) for (let j = i; j < i + 3; j++) {
+      // Both faces use the same projection so the image follows the silhouette.
       uv.setXY(j, position.getX(j) / widthM + .5, position.getY(j) / heightM)
     }
   }
@@ -137,13 +138,13 @@ export async function extrudePhoto(file, heightM, depthM) {
   map.colorSpace = SRGBColorSpace
   map.needsUpdate = true
   const side = new MeshStandardMaterial({ color: '#52647a', roughness: .82 })
-  const front = new MeshStandardMaterial({ map, roughness: .82 })
+  const faces = new MeshStandardMaterial({ map, roughness: .82 })
   const scene = new Group()
-  scene.add(new Mesh(geometry, [side, front]))
+  scene.add(new Mesh(geometry, [side, faces]))
   try {
     const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js')
     return await new GLTFExporter().parseAsync(scene, { binary: true })
   } finally {
-    geometry.dispose(); side.dispose(); front.dispose(); map.dispose()
+    geometry.dispose(); side.dispose(); faces.dispose(); map.dispose()
   }
 }

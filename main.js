@@ -1166,7 +1166,7 @@ function start() {
   }
 
   $('photo').onclick = () => {
-    const actions = dialog('Модель из PNG', 'Загрузите силуэт с прозрачным фоном. Редактор сохранит рисунок спереди и добавит толщину.')
+    const actions = dialog('Модель из PNG', 'Загрузите силуэт с прозрачным фоном. Редактор добавит толщину и сохранит рисунок с обеих сторон.')
     const file = document.createElement('input')
     file.type = 'file'
     file.accept = 'image/png,.png'
