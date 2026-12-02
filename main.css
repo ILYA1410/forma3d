@@ -105,11 +105,6 @@ html[data-android-ar] .workspace { display: flex; }
 html[data-android-ar] #viewport { flex: 1; min-height: 0; }
 html[data-android-ar] #viewport canvas { z-index: 0; }
 html[data-android-ar] #xr-overlay { pointer-events: auto; touch-action: none; }
-.android-ar-notice { display: none; }
-html[data-android-ar] .android-ar-notice {
-  display: inline-block; color: #fff; background: #142022ed; border-radius: 5px;
-  padding: 4px 8px; font-size: 11px;
-}
 #xr-hint { border-radius: 8px; padding: 8px 11px; background: #142022ed; color: #fff; }
 .xr-dock {
   position: absolute; inset: auto 8px max(18px, env(safe-area-inset-bottom));
