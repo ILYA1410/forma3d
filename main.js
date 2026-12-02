@@ -1317,15 +1317,8 @@ function start() {
   $('help').onclick = () => {
     const actions = dialog('Управление', 'Добавьте фигуру и выберите её в сцене. Потяните пустое место для вращения камеры. Правая кнопка мыши сдвигает вид, колесо приближает. На телефоне используйте два пальца для приближения. W, E и R переключают инструменты, F центрирует вид, Delete удаляет объект. Shift и щелчок выбирают несколько деталей. Ctrl+Z отменяет действие.')
     if (android) {
-      const notice = document.createElement('p')
-      notice.append('Режим дополненной реальности использует Сервисы Google Play для AR, предоставленные Google. Для этих сервисов действуют ')
-      const terms = document.createElement('a')
-      terms.href = 'https://policies.google.com/terms?hl=ru'
-      terms.textContent = 'условия использования'
-      const privacy = document.createElement('a')
-      privacy.href = 'https://policies.google.com/privacy?hl=ru'
-      privacy.textContent = 'политика конфиденциальности Google'
-      notice.append(terms, ' и ', privacy, '.')
+      const notice = document.createElement('small')
+      notice.textContent = 'Режим AR работает через ARCore (Сервисы Google Play для AR).'
       actions.before(notice)
     }
   }
