@@ -37,9 +37,9 @@
 | --- | --- |
 | <img src="docs/images/ar-chess-manual-front.jpg" width="260" alt="Шахматная доска на глянцевой поверхности в режиме ручной установки AR"> | <img src="docs/images/ar-chess-manual-angle.jpg" width="260" alt="Та же доска с другого ракурса, видны отражения огней и кнопки регулировки высоты"> |
 
-#### Кактус в помещении
+#### Кактус в метро
 
-<img src="docs/images/ar-cactus-indoors.jpg" width="260" alt="Модель кактуса в горшке на светлой поверхности в помещении">
+<img src="docs/images/ar-cactus-indoors.jpg" width="170" alt="Кактус в метро">
 
 ## Участники
 
